@@ -1,0 +1,29 @@
+# Flutter/Dart
+build/
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# IDE
+.idea/
+.vscode/
+
+# Firebase config (optional if private)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+firebase.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env files
+.env
+.env.local
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
