@@ -1,29 +1,63 @@
-# Flutter/Dart
+# Flutter / Dart
 build/
 .dart_tool/
 .packages
 .flutter-plugins
 .flutter-plugins-dependencies
+.pub-cache/
+.pub/
+coverage/
 
-# IDE
+# Generated files
+**/generated_plugin_registrant.dart
+
+# IDE / Editors
 .idea/
 .vscode/
+*.iml
 
-# Firebase config (optional if private)
+# Android
+android/.gradle/
+android/app/build/
+android/local.properties   # ❗ contains SDK path (machine-specific)
+*.keystore
+*.jks
+
+# iOS
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/app.flx
+ios/Flutter/flutter_assets/
+ios/ServiceDefinitions.json
+
+# macOS
+macos/Flutter/GeneratedPluginRegistrant.swift
+
+# Windows
+windows/flutter/generated_plugin_registrant.cc
+
+# Linux
+linux/flutter/generated_plugin_registrant.cc
+
+# Firebase (you already added 👍)
 android/app/google-services.json
 ios/Runner/GoogleService-Info.plist
-firebase.json
+.firebase/
+
+# Env files
+.env
+.env.*
+!.env.example   # ✅ keep template
+
+# Logs & temp
+*.log
+*.tmp
+*.swp
+*.lock
 
 # OS
 .DS_Store
 Thumbs.db
-
-# Env files
-.env
-.env.local
-
-# Logs
-*.log
-
-# Temporary files
-*.tmp
