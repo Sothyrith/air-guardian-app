@@ -213,21 +213,24 @@ class _AQIScreenState extends State<AQIScreen> {
             ),
           ),
         ),
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Icon(Icons.location_on, color: Colors.white, size: 20),
-            const SizedBox(width: 6),
-            Text(
-              currentCity,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 21, // same as first AppBar
-                fontWeight: FontWeight.w600,
-              ),
+          title: Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.location_on, color: Colors.white, size: 20),
+                const SizedBox(width: 6),
+                Text(
+                  currentCity,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 21, // same as first AppBar
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
+          ),
         centerTitle: true, // keep it centered
         leading: GestureDetector(
           onTap: () => Navigator.pushReplacementNamed(context, '/home'),

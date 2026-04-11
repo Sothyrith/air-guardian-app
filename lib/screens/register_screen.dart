@@ -54,12 +54,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final user = await auth.register(
         emailController.text.trim(),
         passwordController.text.trim(),
+        name: nameController.text.trim(),
       );
 
       if (user != null) {
-        // 🔧 If your AuthService supports displayName, update it here:
-        // await user.updateDisplayName(nameController.text.trim());
-
         if (!mounted) return;
         Navigator.pushReplacement(
           context,
