@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import '../services/auth_service.dart';
 
@@ -23,7 +23,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     _startPolling();
   }
 
-  // ── Use widget.user directly — currentUser is null after signOut ──
+  // â”€â”€ Use widget.user directly â€” currentUser is null after signOut â”€â”€
   Future<bool> _isVerified() async {
     try {
       await FirebaseAuth.instance.currentUser?.reload();
@@ -147,7 +147,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     });
 
     try {
-      // ✅ widget.user — not FirebaseAuth.instance.currentUser (that's null)
+      // âœ… widget.user â€” not FirebaseAuth.instance.currentUser (that's null)
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
       if (!mounted) return;
       setState(() {
@@ -194,13 +194,13 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
               children: [
                 const SizedBox(height: 40),
 
-                // ── Icon ─────────────────────────────────────
+                // â”€â”€ Icon â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Center(
                   child: Container(
                     width: 100,
                     height: 100,
                     decoration: BoxDecoration(
-                      color: Colors.white.withOpacity(0.15),
+                      color: Colors.white.withValues(alpha: 0.15),
                       shape: BoxShape.circle,
                     ),
                     child: const Icon(
@@ -212,7 +212,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                 ),
                 const SizedBox(height: 28),
 
-                // ── Title ────────────────────────────────────
+                // â”€â”€ Title â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 const Text(
                   "Verify Your Email",
                   textAlign: TextAlign.center,
@@ -228,7 +228,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 17,
-                    color: Colors.white.withOpacity(0.7),
+                    color: Colors.white.withValues(alpha: 0.7),
                   ),
                 ),
                 const SizedBox(height: 4),
@@ -247,17 +247,17 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 17,
-                    color: Colors.white.withOpacity(0.6),
+                    color: Colors.white.withValues(alpha: 0.6),
                     height: 1.5,
                   ),
                 ),
                 const SizedBox(height: 20),
 
-                // ── Card ─────────────────────────────────────
+                // â”€â”€ Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.97),
+                    color: Colors.white.withValues(alpha: 0.97),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: const [
                       BoxShadow(
@@ -270,7 +270,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
 
-                      // ── Error banner ─────────────────────────
+                      // â”€â”€ Error banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       if (errorMessage.isNotEmpty) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
@@ -298,7 +298,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         const SizedBox(height: 16),
                       ],
 
-                      // ── Success banner ───────────────────────
+                      // â”€â”€ Success banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       if (successMessage.isNotEmpty) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
@@ -326,7 +326,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                         const SizedBox(height: 16),
                       ],
 
-                      // ── Auto-checking indicator ──────────────
+                      // â”€â”€ Auto-checking indicator â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       Container(
                         padding: const EdgeInsets.symmetric(
                             horizontal: 14, vertical: 10),
@@ -359,7 +359,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // ── Manual check button ──────────────────
+                      // â”€â”€ Manual check button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       SizedBox(
                         height: 52,
                         child: ElevatedButton(
@@ -389,7 +389,7 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                       const SizedBox(height: 12),
 
-                      // ── Resend button ────────────────────────
+                      // â”€â”€ Resend button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       SizedBox(
                         height: 52,
                         child: OutlinedButton.icon(
@@ -418,11 +418,11 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // ── Divider ──────────────────────────────
+                      // â”€â”€ Divider â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       Divider(color: Colors.grey.shade200),
                       const SizedBox(height: 16),
 
-                      // ── Logout ───────────────────────────────
+                      // â”€â”€ Logout â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       GestureDetector(
                         onTap: _logout,
                         child: const Row(

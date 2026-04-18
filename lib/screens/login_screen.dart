@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'register_screen.dart';
 import 'verify_email_screen.dart';
@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   bool _isLoading = false;
   String errorMessage = "";
-  String successMessage = ""; // ✅ NEW — for green inline messages
+  String successMessage = ""; // âœ… NEW â€” for green inline messages
 
   @override
   void dispose() {
@@ -98,7 +98,7 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (!mounted) return;
-      // ✅ Route to /home not /
+      // âœ… Route to /home not /
       Navigator.pushReplacementNamed(context, '/home');
 
     } on UnverifiedEmailException catch (e) {
@@ -129,7 +129,7 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await auth.resetPassword(emailController.text.trim());
       if (!mounted) return;
-      // ✅ Show green inline message instead of snackbar
+      // âœ… Show green inline message instead of snackbar
       setState(() {
         successMessage = "Password reset email sent. Check your inbox.";
         errorMessage = "";
@@ -166,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
 
-                // ── Back button ──────────────────────────────
+                // â”€â”€ Back button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Align(
                   alignment: Alignment.centerLeft,
                   child: GestureDetector(
@@ -183,7 +183,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 36),
 
-                // ── Icon + Title ─────────────────────────────
+                // â”€â”€ Icon + Title â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 const Icon(Icons.auto_awesome, color: Colors.white, size: 60),
                 const SizedBox(height: 16),
                 const Text(
@@ -203,11 +203,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 ),
                 const SizedBox(height: 28),
 
-                // ── Form Card ────────────────────────────────
+                // â”€â”€ Form Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.97),
+                    color: Colors.white.withValues(alpha: 0.97),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: const [
                       BoxShadow(color: Colors.black26, blurRadius: 24, spreadRadius: 2),
@@ -217,7 +217,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
 
-                      // ── Error banner (red) ───────────────────
+                      // â”€â”€ Error banner (red) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       if (errorMessage.isNotEmpty) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
@@ -244,7 +244,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 16),
                       ],
 
-                      // ── Success banner (green) ───────────────
+                      // â”€â”€ Success banner (green) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       if (successMessage.isNotEmpty) ...[
                         Container(
                           padding: const EdgeInsets.all(12),
@@ -271,7 +271,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         const SizedBox(height: 16),
                       ],
 
-                      // ── Email ────────────────────────────────
+                      // â”€â”€ Email â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       _buildLabel("Email"),
                       const SizedBox(height: 6),
                       TextField(
@@ -284,14 +284,14 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 16),
 
-                      // ── Password ─────────────────────────────
+                      // â”€â”€ Password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       _buildLabel("Password"),
                       const SizedBox(height: 6),
                       TextField(
                         controller: passwordController,
                         obscureText: _obscurePassword,
                         decoration: _inputDecoration(
-                          hint: "••••••••",
+                          hint: "â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢",
                           icon: Icons.lock_outline,
                           suffixIcon: GestureDetector(
                             onTap: () => setState(
@@ -307,7 +307,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
 
-                      // ── Forgot password ──────────────────────
+                      // â”€â”€ Forgot password â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       Align(
                         alignment: Alignment.centerRight,
                         child: TextButton(
@@ -321,7 +321,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 8),
 
-                      // ── Login button ─────────────────────────
+                      // â”€â”€ Login button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       SizedBox(
                         height: 52,
                         child: ElevatedButton(
@@ -351,7 +351,7 @@ class _LoginScreenState extends State<LoginScreen> {
                       ),
                       const SizedBox(height: 20),
 
-                      // ── Register link ────────────────────────
+                      // â”€â”€ Register link â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
