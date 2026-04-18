@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # air_guardian_app
 
 Air Guardian App
@@ -49,3 +50,6 @@ flutter run --dart-define-from-file=env.json
 flutter pub get
 flutter run
 ```
+=======
+# air-guardian-app
+>>>>>>> origin/develop
