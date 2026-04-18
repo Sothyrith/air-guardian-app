@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 
 class AIButton extends StatelessWidget {
   final VoidCallback onPressed;
@@ -21,7 +21,7 @@ class AIButton extends StatelessWidget {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.deepPurple.withOpacity(0.25), // softer shadow
+            color: Colors.deepPurple.withValues(alpha: 0.25), // softer shadow
             blurRadius: 12,
             spreadRadius: 1,
             offset: const Offset(0, 4),

@@ -3,13 +3,20 @@ import 'package:http/http.dart' as http;
 import '../models/aqi_model.dart';
 
 class AQIService {
-  // Replace with your AQICN token
-  static const _token = "YOUR API KEY HERE";
+  AQIService({String? token}) : _token = token ?? const String.fromEnvironment('WAQI_TOKEN', defaultValue: '');
+
+  final String _token;
 
   Future<AQIModel> fetchAQI(String city) async {
-    final url = Uri.parse("https://api.waqi.info/feed/$city/?token=$_token");
+    if (_token.isEmpty) {
+      throw Exception('Missing WAQI token. Pass --dart-define=WAQI_TOKEN=your_token when running the app.');
+    }
 
-    final response = await http.get(url);
+    final url = Uri.parse("https://api.waqi.info/feed/${Uri.encodeComponent(city)}/?token=$_token");
+
+    final response = await http
+        .get(url)
+        .timeout(const Duration(seconds: 8));
 
     if (response.statusCode == 200) {
       final jsonData = json.decode(response.body);

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'verify_email_screen.dart';
 import 'login_screen.dart';
@@ -54,10 +54,12 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final user = await auth.register(
         emailController.text.trim(),
         passwordController.text.trim(),
-        name: nameController.text.trim(),
       );
 
       if (user != null) {
+        // ðŸ”§ If your AuthService supports displayName, update it here:
+        // await user.updateDisplayName(nameController.text.trim());
+
         if (!mounted) return;
         Navigator.pushReplacement(
           context,
@@ -74,7 +76,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
   }
 
-  // ── Helper ──
+  // â”€â”€ Helper â”€â”€
   String _cleanError(Object e) =>
       e.toString().replaceFirst("Exception: ", "").trim();
 
@@ -98,7 +100,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
 
-                // ── Back button ──────────────────────────────
+                // â”€â”€ Back button â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Align(
                   alignment: Alignment.centerLeft,
                   child: GestureDetector(
@@ -118,7 +120,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 28),
 
-                // ── Icon + Title ─────────────────────────────
+                // â”€â”€ Icon + Title â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 const Icon(Icons.auto_awesome, color: Colors.white, size: 56),
                 const SizedBox(height: 14),
                 const Text(
@@ -134,11 +136,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
                 ),
                 const SizedBox(height: 28),
 
-                // ── Form Card ────────────────────────────────
+                // â”€â”€ Form Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Container(
                   padding: const EdgeInsets.all(24),
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.97),
+                    color: Colors.white.withValues(alpha: 0.97),
                     borderRadius: BorderRadius.circular(28),
                     boxShadow: const [
                       BoxShadow(color: Colors.black26, blurRadius: 24, spreadRadius: 2),
