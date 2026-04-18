@@ -158,7 +158,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Colors.black.withOpacity(0.4),
+                Colors.black.withValues(alpha: 0.4),
                 Colors.transparent,
               ],
             ),
@@ -220,11 +220,11 @@ class _ForecastScreenState extends State<ForecastScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final bool loading = isLoadingWeather || isLoadingForecast;
+    final bool showInitialLoading = isLoadingWeather && isLoadingForecast;
 
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: loading ? null : _buildAppBar(),
+      appBar: showInitialLoading ? null : _buildAppBar(),
       floatingActionButton: AIButton(onPressed: _onAITap),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: BottomNavBar(
@@ -236,13 +236,9 @@ class _ForecastScreenState extends State<ForecastScreen> {
         height: double.infinity,
         decoration: BoxDecoration(gradient: _getBackgroundGradient()),
         child: SafeArea(
-          child: loading
+          child: showInitialLoading
               ? const Center(
               child: CircularProgressIndicator(color: Colors.white))
-              : weather == null
-              ? const Center(
-              child: Text('Failed to load weather',
-                  style: TextStyle(color: Colors.white, fontSize: 24)))
               : SingleChildScrollView(
             padding: const EdgeInsets.symmetric(
                 horizontal: 24.0, vertical: 16.0),
@@ -252,12 +248,21 @@ class _ForecastScreenState extends State<ForecastScreen> {
                 const SizedBox(height: 6),
 
                 // ── Current weather hero (mirrors HomeScreen) ────────
-                _buildWeatherHero(),
+                if (weather != null)
+                  _buildWeatherHero()
+                else if (!isLoadingWeather)
+                  _buildWeatherUnavailableCard(),
 
                 const SizedBox(height: 30),
 
                 // ── Temperature Trend Card ───────────────────────────
-                if (forecast.isNotEmpty) _buildTrendCard(),
+                if (forecast.isNotEmpty)
+                  _buildTrendCard()
+                else if (!isLoadingForecast)
+                  _buildForecastUnavailableCard(
+                    title: '7-Day Forecast Unavailable',
+                    message: 'We could not load the forecast right now. Please try again later.',
+                  ),
 
                 const SizedBox(height: 20),
 
@@ -337,7 +342,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.95),
+        color: Colors.white.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 20, spreadRadius: 5),
@@ -395,7 +400,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 8),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.95),
+        color: Colors.white.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [
           BoxShadow(color: Colors.black12, blurRadius: 20, spreadRadius: 5),
@@ -489,7 +494,7 @@ class _ForecastScreenState extends State<ForecastScreen> {
                     Container(
                       height: 6,
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.07),
+                        color: Colors.black.withValues(alpha: 0.07),
                         borderRadius: BorderRadius.circular(3),
                       ),
                     ),
@@ -585,6 +590,73 @@ class _ForecastScreenState extends State<ForecastScreen> {
       margin: const EdgeInsets.symmetric(horizontal: 20),
     );
   }
+
+  Widget _buildWeatherUnavailableCard() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: const Column(
+        children: [
+          Icon(Icons.cloud_off_outlined, color: Colors.white70, size: 64),
+          SizedBox(height: 12),
+          Text(
+            'Current weather unavailable',
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          SizedBox(height: 6),
+          Text(
+            'The 7-day forecast can still load below.',
+            textAlign: TextAlign.center,
+            style: TextStyle(color: Colors.white70, fontSize: 14),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildForecastUnavailableCard({
+    required String title,
+    required String message,
+  }) {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: Colors.white24),
+      ),
+      child: Column(
+        children: [
+          const Icon(Icons.calendar_month_outlined, color: Colors.white70, size: 64),
+          const SizedBox(height: 12),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 20,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            message,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Colors.white70, fontSize: 14),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 // ─── Custom line-chart painter (no third-party package) ───────────────────────
@@ -630,7 +702,7 @@ class _TrendPainter extends CustomPainter {
 
     // ── grid lines ────────────────────────────────────────────────────────────
     final gridPaint = Paint()
-      ..color = Colors.black.withOpacity(0.07)
+      ..color = Colors.black.withValues(alpha: 0.07)
       ..strokeWidth = 1;
 
     for (int i = 0; i < days.length; i++) {
@@ -657,8 +729,8 @@ class _TrendPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            Colors.orange.withOpacity(0.15),
-            Colors.blue.withOpacity(0.10),
+            Colors.orange.withValues(alpha: 0.15),
+            Colors.blue.withValues(alpha: 0.10),
           ],
         ).createShader(
             Rect.fromLTWH(padLeft, padTop, chartW, chartH)),
