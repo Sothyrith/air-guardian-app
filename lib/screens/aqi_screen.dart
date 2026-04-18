@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import '../models/aqi_model.dart';
 import '../widgets/bottom_nav_bar.dart';
 import '../widgets/ai_button.dart';
@@ -34,11 +34,11 @@ class _AQIScreenState extends State<AQIScreen> {
     }
   }
 
-  // ─────────────────────────────────────────────────────────────────────────
-  // 🎨 SINGLE SOURCE OF TRUTH — all AQI-level content lives here.
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  // ðŸŽ¨ SINGLE SOURCE OF TRUTH â€” all AQI-level content lives here.
   // Background gradient, health impacts, and recommendations all read from
-  // this one method. To update any level, only edit here — nothing else.
-  // ─────────────────────────────────────────────────────────────────────────
+  // this one method. To update any level, only edit here â€” nothing else.
+  // â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
   Map<String, dynamic> _getAQIStatus(int aqi) {
     if (aqi <= 50) {
       return {
@@ -143,7 +143,7 @@ class _AQIScreenState extends State<AQIScreen> {
             "icon": Icons.warning_amber_rounded,
             "iconColor": Colors.purple.shade700,
             "bgColor": Colors.purple.shade50,
-            "title": "Health Alert — Everyone at Risk",
+            "title": "Health Alert â€” Everyone at Risk",
             "subtitle": "Everyone may experience serious health effects",
           },
           {
@@ -207,30 +207,27 @@ class _AQIScreenState extends State<AQIScreen> {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Colors.black.withOpacity(0.2), // subtle dark overlay
+                Colors.black.withValues(alpha: 0.2), // subtle dark overlay
                 Colors.transparent,
               ],
             ),
           ),
         ),
-          title: Padding(
-            padding: const EdgeInsets.only(top: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(Icons.location_on, color: Colors.white, size: 20),
-                const SizedBox(width: 6),
-                Text(
-                  currentCity,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 21, // same as first AppBar
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(Icons.location_on, color: Colors.white, size: 20),
+            const SizedBox(width: 6),
+            Text(
+              currentCity,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 21, // same as first AppBar
+                fontWeight: FontWeight.w600,
+              ),
             ),
-          ),
+          ],
+        ),
         centerTitle: true, // keep it centered
         leading: GestureDetector(
           onTap: () => Navigator.pushReplacementNamed(context, '/home'),
@@ -275,11 +272,11 @@ class _AQIScreenState extends State<AQIScreen> {
     (aqiStatus["recommendations"] as List).cast<Map<String, dynamic>>();
 
     final pollutants = [
-      {"name": "PM2.5", "value": _aqi.pm25.toStringAsFixed(0), "unit": "μg/m³", "icon": Icons.trending_up},
-      {"name": "PM10",  "value": _aqi.pm10.toStringAsFixed(0), "unit": "μg/m³", "icon": Icons.trending_down},
+      {"name": "PM2.5", "value": _aqi.pm25.toStringAsFixed(0), "unit": "Î¼g/mÂ³", "icon": Icons.trending_up},
+      {"name": "PM10",  "value": _aqi.pm10.toStringAsFixed(0), "unit": "Î¼g/mÂ³", "icon": Icons.trending_down},
       {"name": "CO",    "value": _aqi.co.toStringAsFixed(1),   "unit": "ppm",    "icon": Icons.local_fire_department_outlined},
-      {"name": "NO₂",   "value": _aqi.no2.toStringAsFixed(0),  "unit": "ppb",    "icon": Icons.warning_amber_rounded},
-      {"name": "O₃",    "value": _aqi.o3.toStringAsFixed(0),   "unit": "ppb",    "icon": Icons.blur_circular_outlined},
+      {"name": "NOâ‚‚",   "value": _aqi.no2.toStringAsFixed(0),  "unit": "ppb",    "icon": Icons.warning_amber_rounded},
+      {"name": "Oâ‚ƒ",    "value": _aqi.o3.toStringAsFixed(0),   "unit": "ppb",    "icon": Icons.blur_circular_outlined},
     ];
 
     return Scaffold(
@@ -293,7 +290,7 @@ class _AQIScreenState extends State<AQIScreen> {
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        // 🎨 Gradient driven entirely by _getAQIStatus() — no manual if/else here
+        // ðŸŽ¨ Gradient driven entirely by _getAQIStatus() â€” no manual if/else here
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
@@ -301,7 +298,7 @@ class _AQIScreenState extends State<AQIScreen> {
             colors: [
               gradientColors[0],
               gradientColors[1],
-              gradientColors[1].withOpacity(0.6),
+              gradientColors[1].withValues(alpha: 0.6),
             ],
           ),
         ),
@@ -312,7 +309,7 @@ class _AQIScreenState extends State<AQIScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
 
-                // ── Main AQI Display ──────────────────────────────
+                // â”€â”€ Main AQI Display â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 Column(
                   children: [
                     const Icon(Icons.air, color: Colors.white, size: 80),
@@ -360,7 +357,7 @@ class _AQIScreenState extends State<AQIScreen> {
                 ),
                 const SizedBox(height: 20),
 
-                // ── Pollutants Card ───────────────────────────────
+                // â”€â”€ Pollutants Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 _buildCard(
                   title: "MAIN POLLUTANTS",
                   child: Column(
@@ -383,7 +380,7 @@ class _AQIScreenState extends State<AQIScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // ── Health Impact Card — dynamic per AQI level ────
+                // â”€â”€ Health Impact Card â€” dynamic per AQI level â”€â”€â”€â”€
                 _buildCard(
                   title: "HEALTH IMPACT",
                   child: Column(
@@ -403,7 +400,7 @@ class _AQIScreenState extends State<AQIScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // ── Recommendations Card — dynamic per AQI level ──
+                // â”€â”€ Recommendations Card â€” dynamic per AQI level â”€â”€
                 _buildCard(
                   title: "RECOMMENDATIONS",
                   child: Column(
@@ -445,17 +442,17 @@ class _AQIScreenState extends State<AQIScreen> {
                 ),
                 const SizedBox(height: 16),
 
-                // ── Understanding AQI Card ────────────────────────
+                // â”€â”€ Understanding AQI Card â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
                 _buildCard(
                   title: "UNDERSTANDING AQI",
                   child: Column(
                     children: [
-                      _buildAQIRow(color: Colors.green,            label: "Good",                    range: "0–50",    isLast: false),
-                      _buildAQIRow(color: Colors.yellow.shade700,  label: "Moderate",                range: "51–100",  isLast: false),
-                      _buildAQIRow(color: Colors.orange.shade600,  label: "Unhealthy for Sensitive",  range: "101–150", isLast: false),
-                      _buildAQIRow(color: Colors.red.shade600,     label: "Unhealthy",               range: "151–200", isLast: false),
-                      _buildAQIRow(color: Colors.deepPurple,       label: "Very Unhealthy",           range: "201–300", isLast: false),
-                      _buildAQIRow(color: const Color(0xFF800000), label: "Hazardous",               range: "301–500", isLast: true),
+                      _buildAQIRow(color: Colors.green,            label: "Good",                    range: "0â€“50",    isLast: false),
+                      _buildAQIRow(color: Colors.yellow.shade700,  label: "Moderate",                range: "51â€“100",  isLast: false),
+                      _buildAQIRow(color: Colors.orange.shade600,  label: "Unhealthy for Sensitive",  range: "101â€“150", isLast: false),
+                      _buildAQIRow(color: Colors.red.shade600,     label: "Unhealthy",               range: "151â€“200", isLast: false),
+                      _buildAQIRow(color: Colors.deepPurple,       label: "Very Unhealthy",           range: "201â€“300", isLast: false),
+                      _buildAQIRow(color: const Color(0xFF800000), label: "Hazardous",               range: "301â€“500", isLast: true),
                     ],
                   ),
                 ),
@@ -468,7 +465,7 @@ class _AQIScreenState extends State<AQIScreen> {
     );
   }
 
-  // ── Reusable Widgets ─────────────────────────────────────────────────────
+  // â”€â”€ Reusable Widgets â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
 
   Widget _buildScaleDot(Color color, String label) {
     return Column(
@@ -496,7 +493,7 @@ class _AQIScreenState extends State<AQIScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: Colors.white.withOpacity(0.95),
+        color: Colors.white.withValues(alpha: 0.95),
         borderRadius: BorderRadius.circular(20),
         boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 20, spreadRadius: 4)],
       ),
