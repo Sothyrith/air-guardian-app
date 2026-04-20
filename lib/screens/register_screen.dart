@@ -54,12 +54,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
       final user = await auth.register(
         emailController.text.trim(),
         passwordController.text.trim(),
+        name: nameController.text.trim(),
       );
 
       if (user != null) {
-        // 🔧 If your AuthService supports displayName, update it here:
-        // await user.updateDisplayName(nameController.text.trim());
-
         if (!mounted) return;
         Navigator.pushReplacement(
           context,
@@ -114,7 +112,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
+                      child: const Icon(Icons.arrow_back, color: Colors.white, size: 26),
                     ),
                   ),
                 ),

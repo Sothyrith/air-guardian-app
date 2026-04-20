@@ -177,7 +177,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         color: Colors.white24,
                         borderRadius: BorderRadius.circular(50),
                       ),
-                      child: const Icon(Icons.arrow_back, color: Colors.white, size: 22),
+                      child: const Icon(Icons.arrow_back, color: Colors.white, size: 26),
                     ),
                   ),
                 ),

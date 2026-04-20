@@ -1,25 +1,30 @@
 import 'dart:convert';
+
 import 'package:http/http.dart' as http;
+
+import '../constants/city_locations.dart';
 import '../models/aqi_model.dart';
 
 class AQIService {
-  // Replace with your AQICN token
-  static const _token = "YOUR API KEY HERE";
-
+  /// Fetch current air quality for [city] using hardcoded coordinates.
+  /// Variables: PM2.5, PM10, NO₂, O₃, CO.
   Future<AQIModel> fetchAQI(String city) async {
-    final url = Uri.parse("https://api.waqi.info/feed/$city/?token=$_token");
+    final (lat, lon) = kCityLocations[city] ?? kCityLocations['Phnom Penh']!;
 
-    final response = await http.get(url);
+    final uri = Uri.parse(
+      'https://air-quality-api.open-meteo.com/v1/air-quality'
+          '?latitude=$lat'
+          '&longitude=$lon'
+          '&current=pm2_5,pm10,nitrogen_dioxide,ozone,carbon_monoxide'
+          '&timezone=Asia%2FBangkok',
+    );
 
-    if (response.statusCode == 200) {
-      final jsonData = json.decode(response.body);
-      if (jsonData['status'] == 'ok') {
-        return AQIModel.fromJson(jsonData);
-      } else {
-        throw Exception("AQI API returned error: ${jsonData['data']}");
-      }
-    } else {
-      throw Exception("Failed to fetch AQI");
+    final res = await http.get(uri);
+    if (res.statusCode != 200) {
+      throw Exception('AQI API HTTP ${res.statusCode}');
     }
+
+    final json = jsonDecode(res.body) as Map<String, dynamic>;
+    return AQIModel.fromOpenMeteo(json);
   }
 }
