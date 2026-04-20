@@ -17,7 +17,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _obscurePassword = true;
   bool _isLoading = false;
   String errorMessage = "";
-  String successMessage = ""; // ✅ NEW — for green inline messages
+  String successMessage = "";
 
   @override
   void dispose() {
@@ -98,7 +98,6 @@ class _LoginScreenState extends State<LoginScreen> {
       );
 
       if (!mounted) return;
-      // ✅ Route to /home not /
       Navigator.pushReplacementNamed(context, '/home');
 
     } on UnverifiedEmailException catch (e) {
@@ -129,7 +128,6 @@ class _LoginScreenState extends State<LoginScreen> {
     try {
       await auth.resetPassword(emailController.text.trim());
       if (!mounted) return;
-      // ✅ Show green inline message instead of snackbar
       setState(() {
         successMessage = "Password reset email sent. Check your inbox.";
         errorMessage = "";

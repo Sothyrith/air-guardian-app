@@ -187,42 +187,77 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
     }
 
     return Scaffold(
-      extendBodyBehindAppBar: true,
-      // ── AppBar (unchanged from your original) ────────────────────────────
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        leading: GestureDetector(
-          onTap: () => Navigator.pushReplacementNamed(context, '/home'),
-          child: Container(
-            margin: const EdgeInsets.all(8),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(60),
+        child: AppBar(
+          backgroundColor: const Color(0xFF7C3AED),
+          elevation: 4,
+          shadowColor: Colors.black87,
+          automaticallyImplyLeading: false,
+          centerTitle: true,
+          flexibleSpace: Container(
             decoration: BoxDecoration(
-              color: Colors.white24,
-              borderRadius: BorderRadius.circular(50),
-            ),
-            child: const Icon(Icons.arrow_back, color: Colors.white),
-          ),
-        ),
-        title: const Text(
-          'AI Assistant',
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
-        ),
-        actions: [
-          Padding(
-            padding: const EdgeInsets.only(right: 16),
-            child: GestureDetector(
-              onTap: () => _confirmLogout(),
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: Colors.white24,
-                  borderRadius: BorderRadius.circular(50),
-                ),
-                child: const Icon(Icons.logout, color: Colors.white, size: 20),
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withOpacity(0.4),
+                  Colors.transparent,
+                ],
               ),
             ),
           ),
-        ],
+          leading: GestureDetector(
+            onTap: () => Navigator.pushReplacementNamed(context, '/home'),
+            child: Container(
+              margin: const EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white24,
+                borderRadius: BorderRadius.circular(50),
+              ),
+              child: const Icon(Icons.arrow_back, color: Colors.white),
+            ),
+          ),
+          title: const Padding(
+            padding: EdgeInsets.only(top: 6),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.auto_awesome, color: Colors.white, size: 20),
+                SizedBox(width: 8),
+                Text(
+                  'AI Assistant',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 21,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 0.3,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 12),
+              child: GestureDetector(
+                onTap: () => _confirmLogout(),
+                child: Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: Colors.white24,
+                    borderRadius: BorderRadius.circular(50),
+                  ),
+                  child: const Icon(
+                    Icons.logout,
+                    color: Colors.white,
+                    size: 22,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
       // ── Bottom nav (unchanged) ────────────────────────────────────────────
       bottomNavigationBar: BottomNavBar(
@@ -363,7 +398,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
                     SizedBox(width: 4),
                     Text(
                       'Air Guardian',
-                      style: TextStyle(fontSize: 11, color: Colors.white54),
+                      style: TextStyle(fontSize: 13, color: Colors.white54),
                     ),
                   ],
                 ),
@@ -371,7 +406,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
             Text(
               message.content,
               style: const TextStyle(
-                  color: Colors.white, fontSize: 14.5, height: 1.45),
+                  color: Colors.white, fontSize: 15, height: 1.45),
             ),
             // Subtle fallback / blocked indicators
             if (message.status == 'fallback' || message.status == 'blocked')
@@ -381,7 +416,7 @@ class _AIAssistantScreenState extends State<AIAssistantScreen> {
                   message.status == 'blocked'
                       ? '⚠️ request blocked'
                       : '⚡ offline reply',
-                  style: const TextStyle(fontSize: 10, color: Colors.white38),
+                  style: const TextStyle(fontSize: 13, color: Colors.white38),
                 ),
               ),
           ],

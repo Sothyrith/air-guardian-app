@@ -86,7 +86,7 @@ class Weather {
     'precipitationMm': precipitationMm,
     'maxTempC': maxTempC,
     'minTempC': minTempC,
-    'weatherCode': weatherCode, // only primitive we need to restore everything
+    'weatherCode': weatherCode,
   };
 
   // ─── WMO helpers ──────────────────────────────────────────────────────────

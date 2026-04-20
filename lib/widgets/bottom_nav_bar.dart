@@ -14,7 +14,7 @@ class BottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.only(top: 5), // 👈 expand upward
+        padding: const EdgeInsets.only(top: 5),
         child: BottomNavigationBar(
           currentIndex: selectedIndex,
           onTap: onTap,

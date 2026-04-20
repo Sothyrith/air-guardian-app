@@ -460,7 +460,7 @@ class _HomeScreenState extends State<HomeScreen> {
       key: _scaffoldKey,
       endDrawer: const ProfileDrawer(),
       extendBodyBehindAppBar: true,
-      appBar: _buildAppBar(), // ← always visible
+      appBar: _buildAppBar(),
       floatingActionButton: AIButton(onPressed: _onAITap),
       floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
       bottomNavigationBar: BottomNavBar(

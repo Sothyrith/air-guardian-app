@@ -13,9 +13,11 @@ import '../screens/health_screen.dart';
 import '../screens/ai_assistant_screen.dart';
 
 import '../services/auth_service.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
   await Firebase.initializeApp();
   runApp(const MyApp());
 }
@@ -52,7 +54,7 @@ class MyApp extends StatelessWidget {
 
           final user = snapshot.data;
 
-          if (user == null) return const HomeScreen();        // not logged in → still go Home
+          if (user == null) return const HomeScreen();
           if (!user.emailVerified) return VerifyEmailScreen(user: user);
           return const HomeScreen();
         },

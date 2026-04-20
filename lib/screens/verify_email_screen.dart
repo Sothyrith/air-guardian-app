@@ -147,7 +147,6 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
     });
 
     try {
-      // ✅ widget.user — not FirebaseAuth.instance.currentUser (that's null)
       await FirebaseAuth.instance.currentUser?.sendEmailVerification();
       if (!mounted) return;
       setState(() {

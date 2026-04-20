@@ -25,7 +25,7 @@ class AQIModel {
     final pm10 = _toDouble(current['pm10']);
     final no2  = _toDouble(current['nitrogen_dioxide']);
     final o3   = _toDouble(current['ozone']);
-    final co   = _toDouble(current['carbon_monoxide']) / 1000.0; // µg/m³ → mg/m³ ≈ ppm rough
+    final co   = _toDouble(current['carbon_monoxide']) / 1000.0;
 
     return AQIModel(
       aqi:  _pm25ToAQI(pm25),

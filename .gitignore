@@ -50,8 +50,8 @@ ios/Runner/GoogleService-Info.plist
 # Env files
 .env
 .env.*
-!.env.example   # ✅ keep template
-
+!.env.example
+env.json
 # Logs & temp
 *.log
 *.tmp

@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 
 import '../models/chat_context_snapshot.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 class AIChatReply {
   const AIChatReply({
@@ -57,7 +58,7 @@ class AIChatService {
       );
     }
 
-    const apiKey = String.fromEnvironment('DEEPSEEK_API_KEY', defaultValue: '');
+    final apiKey = dotenv.env['DEEPSEEK_API_KEY'] ?? '';
     if (apiKey.isEmpty) {
       return AIChatReply(
         reply: _buildFallbackReply(
